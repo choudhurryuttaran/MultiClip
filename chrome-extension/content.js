@@ -156,27 +156,25 @@ async function processNumber(number) {
   }
 }
 
-// Listen for keyboard shortcuts.
 
 // Listen for MultiClip keyboard shortcuts.
 document.addEventListener("keydown", (event) => {
 
-  // Ctrl + J = Copy
-  // Ctrl + K = Paste
+  // Ctrl + Alt + C = Copy
+  // Ctrl + Alt + V = Paste
   if (
     event.ctrlKey &&
-    !event.altKey &&
+    event.altKey &&
     !event.shiftKey &&
     !event.metaKey &&
     !event.repeat &&
-    (event.key.toLowerCase() === "j" ||
-     event.key.toLowerCase() === "k")
+    ["c", "v"].includes(event.key.toLowerCase())
   ) {
     event.preventDefault();
     event.stopImmediatePropagation();
 
     pendingAction =
-      event.key.toLowerCase() === "j" ? "copy" : "paste";
+      event.key.toLowerCase() === "c" ? "copy" : "paste";
 
     clearTimeout(timeoutId);
 
@@ -206,6 +204,4 @@ document.addEventListener("keydown", (event) => {
   }
 
 }, true);
-
-
 
