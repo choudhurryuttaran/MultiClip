@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "MultiClip",
+  "version": "0.1.0",
+  "description": "A numbered clipboard manager with 10 independent text slots.",
+  "permissions": [
+    "storage",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MultiClip"
+  }
+}
