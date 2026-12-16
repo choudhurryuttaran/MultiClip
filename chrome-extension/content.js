@@ -157,20 +157,26 @@ async function processNumber(number) {
 }
 
 // Listen for keyboard shortcuts.
+
+// Listen for MultiClip keyboard shortcuts.
 document.addEventListener("keydown", (event) => {
+
+  // Ctrl + J = Copy
+  // Ctrl + K = Paste
   if (
-    event.altKey &&
-    !event.ctrlKey &&
+    event.ctrlKey &&
+    !event.altKey &&
     !event.shiftKey &&
     !event.metaKey &&
     !event.repeat &&
-    (event.key.toLowerCase() === "c" ||
-      event.key.toLowerCase() === "v")
+    (event.key.toLowerCase() === "j" ||
+     event.key.toLowerCase() === "k")
   ) {
     event.preventDefault();
     event.stopImmediatePropagation();
 
-    pendingAction = event.key.toLowerCase() === "c" ? "copy" : "paste";
+    pendingAction =
+      event.key.toLowerCase() === "j" ? "copy" : "paste";
 
     clearTimeout(timeoutId);
 
@@ -181,6 +187,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
+  // Number selects the slot.
   if (pendingAction && /^[0-9]$/.test(event.key)) {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -189,12 +196,16 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
-  // Any other non-modifier key cancels the pending sequence.
+  // Cancel if another key is pressed.
   if (
     pendingAction &&
-    !["Alt", "Control", "Shift", "Meta"].includes(event.key)
+    !["Control", "Alt", "Shift", "Meta"].includes(event.key)
   ) {
     pendingAction = null;
     clearTimeout(timeoutId);
   }
+
 }, true);
+
+
+
